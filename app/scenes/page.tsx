@@ -1,5 +1,6 @@
 import { createAndRunScene, listSceneRunnerData } from "@/app/actions";
 import { SelectInput, SubmitButton, TextArea, TextInput } from "@/components/forms";
+import { Avatar } from "@/components/Avatar";
 
 const sceneTypeOptions = [
   ["PUBLIC_MEETING", "公开会议"],
@@ -98,6 +99,9 @@ export default async function ScenesPage() {
                   scene.messages.map((message) => (
                     <div key={message.id} className="rounded-md bg-slate-950 p-3 text-sm text-slate-200">
                       <div className="flex flex-wrap items-center gap-2 text-xs uppercase tracking-[0.14em] text-slate-500">
+                        {message.character?.avatarSvg && (
+                          <Avatar svgData={message.character.avatarSvg} size={20} />
+                        )}
                         <span>{message.character?.name ?? message.speakerType}</span>
                         <span>{visibilityLabels[message.visibility] ?? message.visibility}</span>
                       </div>

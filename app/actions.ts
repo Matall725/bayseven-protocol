@@ -218,7 +218,7 @@ export async function listSceneRunnerData() {
     getActiveEpisode(),
     db.character.findMany({
       orderBy: { createdAt: "asc" },
-      select: { id: true, name: true, publicRole: true, modelProvider: true, modelName: true }
+      select: { id: true, name: true, publicRole: true, modelProvider: true, modelName: true, avatarSvg: true }
     }),
     db.scene.findMany({
       orderBy: { createdAt: "desc" },
@@ -231,10 +231,10 @@ export async function listSceneRunnerData() {
             intention: true,
             speakerType: true,
             visibility: true,
-            character: { select: { id: true, name: true } }
+            character: { select: { id: true, name: true, avatarSvg: true } }
           }
         },
-        participants: { include: { character: { select: { id: true, name: true, publicRole: true } } } }
+        participants: { include: { character: { select: { id: true, name: true, publicRole: true, avatarSvg: true } } } }
       }
     })
   ]);
@@ -413,6 +413,48 @@ export async function updateResources(formData: FormData) {
   });
 
   revalidatePath("/state");
+  revalidatePath("/");
+}
+
+export async function getEpisodeMapStates() {
+  await ensureSeedData();
+  const episode = await getActiveEpisode();
+  if (!episode) return [];
+  
+  return db.mapAreaState.findMany({
+    where: { episodeId: episode.id },
+    include: { mapArea: true },
+  });
+}
+
+export async function updateMapAreaState(formData: FormData) {
+  const id = formData.get("id");
+  if (typeof id !== "string") throw new Error("id is required");
+  
+  const statusRaw = formData.get("status");
+  if (typeof statusRaw !== "string") throw new Error("status is required");
+  const validStatuses = ['normal', 'warning', 'danger', 'offline'] as const;
+  if (!validStatuses.includes(statusRaw as any)) {
+    throw new Error("status must be normal, warning, danger, or offline");
+  }
+  const status = statusRaw as typeof validStatuses[number];
+  
+  const isUnlockedRaw = formData.get("isUnlocked");
+  const isUnlocked = isUnlockedRaw === "true";
+  
+  const currentEvent = formData.get("currentEvent");
+  const currentEventStr = typeof currentEvent === "string" ? currentEvent : undefined;
+
+  await db.mapAreaState.update({
+    where: { id },
+    data: {
+      status,
+      isUnlocked,
+      currentEvent: currentEventStr,
+    }
+  });
+
+  revalidatePath("/map");
   revalidatePath("/");
 }
 

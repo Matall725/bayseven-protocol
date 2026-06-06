@@ -1,5 +1,6 @@
 import { listCharacters, updateCharacter } from "@/app/actions";
 import { SelectInput, SubmitButton, TextArea, TextInput } from "@/components/forms";
+import { Avatar } from "@/components/Avatar";
 
 export default async function CharactersPage() {
   const characters = await listCharacters();
@@ -18,6 +19,10 @@ export default async function CharactersPage() {
           return (
             <form key={character.id} action={updateCharacter} className="space-y-3 rounded-lg border border-slate-800 bg-slate-900/70 p-5">
               <input type="hidden" name="id" value={character.id} />
+              <div className="flex items-center gap-4 mb-4">
+                <Avatar svgData={character.avatarSvg} size={48} />
+                <h3 className="text-xl font-semibold text-slate-200">{character.name}</h3>
+              </div>
               <div className="space-y-1">
                 <label htmlFor={fieldId("name")} className="block text-sm font-medium text-slate-200">
                   姓名

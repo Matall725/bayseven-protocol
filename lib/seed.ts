@@ -23,13 +23,13 @@ const characters: CharacterSeed[] = [
 
 const mapAreasData = [
   { name: "驾驶舱", icon: "🚀", gridX: 1, gridY: 0 },
-  { name: "引擎舱", icon: "⚙️", gridX: 2, gridY: 0 },
+  { name: "引擎室", icon: "⚙️", gridX: 2, gridY: 0 },
   { name: "医疗舱", icon: "🏥", gridX: 0, gridY: 1 },
   { name: "生态舱", icon: "🌿", gridX: 3, gridY: 1 },
-  { name: "生活舱", icon: "🍽", gridX: 1, gridY: 1 },
+  { name: "生活区", icon: "🍽", gridX: 1, gridY: 1 },
   { name: "工程舱", icon: "🔧", gridX: 2, gridY: 1 },
   { name: "通讯舱", icon: "📡", gridX: 1, gridY: 2 },
-  { name: "第七舱室", icon: "🔒", gridX: 2, gridY: 2 }
+  { name: "第七舱室", icon: "❓", gridX: 2, gridY: 2 }
 ];
 
 export async function ensureSeedData() {
@@ -90,13 +90,5 @@ export async function ensureSeedData() {
     await tx.mapAreaState.createMany({ data: areaStatesToCreate });
 
     return tx.show.findFirst({ include: { seasons: { include: { episodes: true } } } });
-  });
-}
-            }
-          }
-        }
-      },
-      include: { seasons: { include: { episodes: true } } }
-    });
   });
 }
