@@ -13,7 +13,10 @@ describe("buildCharacterPrompt", () => {
         publicBio: "Fixes the ship",
         privateSecret: "Alice caused the coolant incident",
         hiddenGoal: "restore control",
-        speakingStyle: "short and direct"
+        speakingStyle: "short and direct",
+        catchphrase: "Test tic",
+        vulnerability: "Test vulnerability",
+        taboo: "Test taboo"
       },
       episode: { title: "Wake", premise: "Crew wakes", recap: "No recap" },
       resources: { oxygen: 90, energy: 80, food: 70, medical: 60, notes: "stable" },
@@ -25,6 +28,8 @@ describe("buildCharacterPrompt", () => {
 
     expect(prompt).toContain("Alice caused the coolant incident");
     expect(prompt).toContain("Bob privately asked Alice for help");
+    expect(prompt).toContain("BEHAVIORAL CONSTRAINTS (CRITICAL)");
+    expect(prompt).toContain("Test vulnerability");
     expect(prompt).not.toContain("Cara secret");
   });
 });

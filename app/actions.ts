@@ -18,6 +18,9 @@ const characterRequiredFields = [
   "privateSecret",
   "hiddenGoal",
   "speakingStyle",
+  "catchphrase",
+  "vulnerability",
+  "taboo",
   "modelName"
 ] as const;
 
@@ -216,6 +219,9 @@ export async function updateCharacter(formData: FormData) {
       privateSecret: character.privateSecret,
       hiddenGoal: character.hiddenGoal,
       speakingStyle: character.speakingStyle,
+      catchphrase: character.catchphrase,
+      vulnerability: character.vulnerability,
+      taboo: character.taboo,
       providerId,
       modelName: character.modelName
     }

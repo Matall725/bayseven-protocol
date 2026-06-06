@@ -15,6 +15,9 @@ export type PromptInput = {
     privateSecret: string;
     hiddenGoal: string;
     speakingStyle: string;
+    catchphrase: string;
+    vulnerability: string;
+    taboo: string;
   };
   episode: { title: string; premise: string; recap: string };
   resources: { oxygen: number; energy: number; food: number; medical: number; notes: string };

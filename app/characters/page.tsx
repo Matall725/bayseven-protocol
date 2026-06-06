@@ -66,6 +66,24 @@ export default async function CharactersPage() {
                 <TextArea id={fieldId("speakingStyle")} name="speakingStyle" defaultValue={character.speakingStyle} />
               </div>
               <div className="space-y-1">
+                <label htmlFor={fieldId("catchphrase")} className="block text-sm font-medium text-slate-200">
+                  口头禅与小动作 (Catchphrase/Tic)
+                </label>
+                <TextArea id={fieldId("catchphrase")} name="catchphrase" defaultValue={character.catchphrase} />
+              </div>
+              <div className="space-y-1">
+                <label htmlFor={fieldId("vulnerability")} className="block text-sm font-medium text-slate-200">
+                  软肋与弱点 (Vulnerability)
+                </label>
+                <TextArea id={fieldId("vulnerability")} name="vulnerability" defaultValue={character.vulnerability} />
+              </div>
+              <div className="space-y-1">
+                <label htmlFor={fieldId("taboo")} className="block text-sm font-medium text-slate-200">
+                  雷区与禁忌 (Taboo)
+                </label>
+                <TextArea id={fieldId("taboo")} name="taboo" defaultValue={character.taboo} />
+              </div>
+              <div className="space-y-1">
                 <label htmlFor={fieldId("providerId")} className="block text-sm font-medium text-slate-200">
                   绑定的 API 供应商
                 </label>

@@ -6,7 +6,7 @@ export function CrewRoster({ crewStates }: { crewStates: any[] }) {
   return (
     <div className="flex flex-col gap-3">
       {crewStates.map((state) => (
-        <div key={state.id} className="flex flex-row items-center gap-3 p-3 bg-slate-950/60 rounded border border-slate-800">
+        <div key={state.id} className="flex flex-row items-center gap-3 p-3 bg-neutral-950 rounded-sm border border-teal-900/50">
           <Avatar svgData={state.character.avatarSvg} size={40} />
           
           <div className="flex-1">
@@ -18,13 +18,13 @@ export function CrewRoster({ crewStates }: { crewStates: any[] }) {
             <div className="mt-2 space-y-1">
               <div className="flex items-center gap-2">
                 <span className="text-[10px] w-12 text-slate-500 uppercase">SANITY</span>
-                <div className="flex-1 bg-slate-900 h-1.5 rounded-full overflow-hidden">
+                <div className="flex-1 bg-neutral-900 h-1.5 rounded-none overflow-hidden border border-teal-900/30">
                   <div className="bg-teal-400 h-full" style={{ width: `${state.mentalStability}%` }}></div>
                 </div>
               </div>
               <div className="flex items-center gap-2">
                 <span className="text-[10px] w-12 text-slate-500 uppercase">SUSPICION</span>
-                <div className="flex-1 bg-slate-900 h-1.5 rounded-full overflow-hidden">
+                <div className="flex-1 bg-neutral-900 h-1.5 rounded-none overflow-hidden border border-amber-900/30">
                   <div className="bg-amber-500 h-full" style={{ width: `${state.suspicionScore}%` }}></div>
                 </div>
               </div>

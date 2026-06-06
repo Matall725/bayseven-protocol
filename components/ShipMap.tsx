@@ -1,22 +1,22 @@
 export function ShipMap({ areas }: { areas: any[] }) {
   return (
-    <div className="relative grid grid-cols-4 grid-rows-3 gap-2 p-4 bg-slate-950 rounded-lg aspect-[4/3] border border-slate-800">
+    <div className="relative grid grid-cols-4 grid-rows-3 gap-2 p-4 bg-[#09090b] rounded-sm aspect-[4/3] border border-teal-900/50">
       {areas?.map((state) => {
         const area = state.mapArea;
         const isOffline = state.status === "offline";
         const isDanger = state.status === "danger";
         
-        let bgStyle = "bg-slate-800 border-slate-700";
+        let bgStyle = "bg-slate-900 border-teal-900/50";
         if (state.isUnlocked) {
-          bgStyle = "bg-[#1e3a5f] border-blue-500 shadow-[0_0_10px_rgba(59,130,246,0.3)]";
+          bgStyle = "bg-teal-950/30 border-teal-500 shadow-[0_0_10px_rgba(45,212,191,0.3)] text-teal-300";
         }
-        if (isOffline) bgStyle = "bg-slate-900 border-slate-700 opacity-60";
-        if (isDanger) bgStyle = "bg-[#4a1a1a] border-red-500 shadow-[0_0_15px_rgba(239,68,68,0.5)] !animate-pulse";
+        if (isOffline) bgStyle = "bg-neutral-950 border-dashed border-red-900/50 opacity-60";
+        if (isDanger) bgStyle = "bg-[#4a1a1a] border-red-500 shadow-[0_0_15px_rgba(239,68,68,0.5)] animate-fast-pulse";
 
         return (
           <div
             key={state.id}
-            className={`flex items-center justify-center p-2 border-2 rounded ${bgStyle}`}
+            className={`flex items-center justify-center p-2 border-2 rounded-sm ${bgStyle}`}
             style={{ gridColumn: area.gridX + 1, gridRow: area.gridY + 1 }}
             title={state.currentEvent}
           >
