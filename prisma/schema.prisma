@@ -7,6 +7,34 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+model MapArea {
+  id               String         @id @default(cuid())
+  showId           String
+  show             Show           @relation(fields: [showId], references: [id], onDelete: Cascade)
+  name             String
+  icon             String         @default("?")
+  gridX            Int            @default(0)
+  gridY            Int            @default(0)
+  connectedAreaIds String         @default("[]")
+  states           MapAreaState[]
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+}
+
+model MapAreaState {
+  id           String   @id @default(cuid())
+  episodeId    String
+  episode      Episode  @relation(fields: [episodeId], references: [id], onDelete: Cascade)
+  mapAreaId    String
+  mapArea      MapArea  @relation(fields: [mapAreaId], references: [id], onDelete: Cascade)
+  isUnlocked   Boolean  @default(false)
+  status       String   @default("normal")
+  currentEvent String   @default("")
+  updatedAt    DateTime @updatedAt
+
+  @@unique([episodeId, mapAreaId])
+}
+
 model Show {
   id         String      @id @default(cuid())
   name       String
@@ -16,6 +44,7 @@ model Show {
   worldRules String
   seasons    Season[]
   characters Character[]
+  mapAreas   MapArea[]
   createdAt  DateTime    @default(now())
   updatedAt  DateTime    @updatedAt
 }
@@ -33,21 +62,22 @@ model Season {
 }
 
 model Episode {
-  id            String          @id @default(cuid())
-  seasonId      String
-  season        Season         @relation(fields: [seasonId], references: [id], onDelete: Cascade)
-  number        Int
-  title         String
-  premise       String
-  recap         String          @default("")
-  status        String          @default("draft")
+  id              String           @id @default(cuid())
+  seasonId        String
+  season          Season           @relation(fields: [seasonId], references: [id], onDelete: Cascade)
+  number          Int
+  title           String
+  premise         String
+  recap           String           @default("")
+  status          String           @default("draft")
   characterStates CharacterState[]
-  scenes        Scene[]
-  relationships Relationship[]
-  resourceState ResourceState?
-  timelineEvents TimelineEvent[]
-  createdAt     DateTime        @default(now())
-  updatedAt     DateTime        @updatedAt
+  scenes          Scene[]
+  relationships   Relationship[]
+  resourceState   ResourceState?
+  timelineEvents  TimelineEvent[]
+  mapAreaStates   MapAreaState[]
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
 }
 
 model Character {
@@ -91,20 +121,20 @@ model CharacterState {
 }
 
 model Scene {
-  id           String             @id @default(cuid())
-  episodeId    String
-  episode      Episode            @relation(fields: [episodeId], references: [id], onDelete: Cascade)
-  type         String
-  title        String
-  objective    String
-  prompt       String
-  summary      String             @default("")
-  status       String             @default("draft")
-  participants SceneParticipant[]
-  messages     Message[]
+  id             String             @id @default(cuid())
+  episodeId      String
+  episode        Episode            @relation(fields: [episodeId], references: [id], onDelete: Cascade)
+  type           String
+  title          String
+  objective      String
+  prompt         String
+  summary        String             @default("")
+  status         String             @default("draft")
+  participants   SceneParticipant[]
+  messages       Message[]
   timelineEvents TimelineEvent[]
-  createdAt    DateTime           @default(now())
-  updatedAt    DateTime           @updatedAt
+  createdAt      DateTime           @default(now())
+  updatedAt      DateTime           @updatedAt
 }
 
 model SceneParticipant {
@@ -119,28 +149,28 @@ model SceneParticipant {
 }
 
 model Message {
-  id          String    @id @default(cuid())
+  id          String     @id @default(cuid())
   sceneId     String
-  scene       Scene     @relation(fields: [sceneId], references: [id], onDelete: Cascade)
+  scene       Scene      @relation(fields: [sceneId], references: [id], onDelete: Cascade)
   characterId String?
   character   Character? @relation(fields: [characterId], references: [id], onDelete: SetNull)
   speakerType String
   content     String
-  intention   String    @default("")
+  intention   String     @default("")
   visibility  String
-  createdAt   DateTime  @default(now())
+  createdAt   DateTime   @default(now())
 }
 
 model Relationship {
-  id              String  @id @default(cuid())
+  id              String   @id @default(cuid())
   episodeId       String
-  episode         Episode @relation(fields: [episodeId], references: [id], onDelete: Cascade)
+  episode         Episode  @relation(fields: [episodeId], references: [id], onDelete: Cascade)
   fromCharacterId String
   toCharacterId   String
-  trust           Int     @default(50)
-  suspicion       Int     @default(20)
-  affinity        Int     @default(50)
-  notes           String  @default("")
+  trust           Int      @default(50)
+  suspicion       Int      @default(20)
+  affinity        Int      @default(50)
+  notes           String   @default("")
   updatedAt       DateTime @updatedAt
 
   @@unique([episodeId, fromCharacterId, toCharacterId])
