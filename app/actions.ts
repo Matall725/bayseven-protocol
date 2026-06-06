@@ -18,7 +18,6 @@ const characterRequiredFields = [
   "privateSecret",
   "hiddenGoal",
   "speakingStyle",
-  "modelProvider",
   "modelName"
 ] as const;
 
@@ -204,9 +203,8 @@ export async function updateCharacter(formData: FormData) {
     string
   >;
 
-  if (character.modelProvider !== "mock" && character.modelProvider !== "openai-compatible") {
-    throw new Error("modelProvider must be mock or openai-compatible");
-  }
+  const providerIdRaw = formData.get("providerId");
+  const providerId = (!providerIdRaw || providerIdRaw === "null") ? null : String(providerIdRaw);
 
   await db.character.update({
     where: { id: character.id },
@@ -218,7 +216,7 @@ export async function updateCharacter(formData: FormData) {
       privateSecret: character.privateSecret,
       hiddenGoal: character.hiddenGoal,
       speakingStyle: character.speakingStyle,
-      modelProvider: character.modelProvider,
+      providerId,
       modelName: character.modelName
     }
   });
@@ -237,7 +235,7 @@ export async function listSceneRunnerData() {
     getActiveEpisode(),
     db.character.findMany({
       orderBy: { createdAt: "asc" },
-      select: { id: true, name: true, publicRole: true, modelProvider: true, modelName: true, avatarSvg: true }
+      select: { id: true, name: true, publicRole: true, providerId: true, modelName: true, avatarSvg: true }
     }),
     db.scene.findMany({
       orderBy: { createdAt: "desc" },
@@ -283,7 +281,11 @@ export async function createAndRunScene(formData: FormData) {
     throw new Error("No active episode is available.");
   }
 
-  const characters = await db.character.findMany({ where: { id: { in: participantIds } }, orderBy: { createdAt: "asc" } });
+  const characters = await db.character.findMany({ 
+    where: { id: { in: participantIds } }, 
+    orderBy: { createdAt: "asc" },
+    include: { provider: true }
+  });
 
   if (characters.length !== participantIds.length) {
     throw new Error("All participants must be existing characters.");
@@ -327,7 +329,10 @@ export async function createAndRunScene(formData: FormData) {
         visiblePrivateSummaries: visibleMessages.filter((message) => message.visibility !== "PUBLIC").map((message) => message.content),
         relationshipNotes: [],
         scene: { type, title, objective, prompt },
-        provider: character.modelProvider as CharacterResponseProvider
+        providerDetails: character.provider
+          ? { baseUrl: character.provider.baseUrl, apiKey: character.provider.apiKey }
+          : null,
+        modelName: character.modelName
       };
 
       const characterPrompt = buildCharacterPrompt(promptInput);
@@ -475,6 +480,37 @@ export async function updateMapAreaState(formData: FormData) {
 
   revalidatePath("/map");
   revalidatePath("/");
+}
+
+export async function listProviders() {
+  await ensureSeedData();
+  const episode = await getActiveEpisode();
+  if(!episode) return [];
+  // Grab the show id dynamically via active episode
+  const activeShow = await db.show.findFirst();
+  if(!activeShow) return [];
+  
+  return db.provider.findMany({ where: { showId: activeShow.id }, orderBy: { createdAt: "desc" }});
+}
+
+export async function createProvider(formData: FormData) {
+  const activeShow = await db.show.findFirst();
+  if(!activeShow) throw new Error("No active show found.");
+  
+  const name = String(formData.get("name"));
+  const baseUrl = String(formData.get("baseUrl"));
+  const apiKey = String(formData.get("apiKey"));
+  
+  await db.provider.create({
+    data: { showId: activeShow.id, name, baseUrl, apiKey }
+  });
+  revalidatePath("/settings");
+}
+
+export async function deleteProvider(formData: FormData) {
+  const id = String(formData.get("id"));
+  await db.provider.delete({ where: { id } });
+  revalidatePath("/settings");
 }
 
 export async function getEpisodeExport() {

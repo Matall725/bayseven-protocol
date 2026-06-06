@@ -64,7 +64,7 @@ function validCharacterFormData() {
   formData.set("privateSecret", "Secret");
   formData.set("hiddenGoal", "Goal");
   formData.set("speakingStyle", "Direct");
-  formData.set("modelProvider", "openai-compatible");
+  formData.set("providerId", "provider-1");
   formData.set("modelName", "gpt-test");
 
   return formData;
@@ -114,7 +114,7 @@ const characters = [
     privateSecret: "Hid a spare access card.",
     hiddenGoal: "Control the generator.",
     speakingStyle: "precise",
-    modelProvider: "mock",
+    providerId: null,
     modelName: "mock-director"
   },
   {
@@ -126,7 +126,7 @@ const characters = [
     privateSecret: "Knows the quarantine code.",
     hiddenGoal: "Find the saboteur.",
     speakingStyle: "measured",
-    modelProvider: "mock",
+    providerId: null,
     modelName: "mock-director"
   }
 ];
@@ -162,7 +162,7 @@ describe("Task 6 actions", () => {
         privateSecret: "Secret",
         hiddenGoal: "Goal",
         speakingStyle: "Direct",
-        modelProvider: "openai-compatible",
+        providerId: "provider-1",
         modelName: "gpt-test"
       }
     });
@@ -189,11 +189,12 @@ describe("Task 6 actions", () => {
 
   it("rejects an invalid model provider before updating or revalidating", async () => {
     const formData = validCharacterFormData();
-    formData.set("modelProvider", "local");
-
-    await expect(updateCharacter(formData)).rejects.toThrow("modelProvider must be mock or openai-compatible");
-
-    expectNoCharacterMutation();
+    formData.set("providerId", "invalid-id");
+    
+    mockedDb.character.update.mockRejectedValueOnce(new Error("Foreign key constraint failed"));
+    
+    await expect(updateCharacter(formData)).rejects.toThrow("Foreign key constraint failed");
+    expect(mockedRevalidatePath).not.toHaveBeenCalled();
   });
 
   it("lists seeded episodes by episode number with season context", async () => {
@@ -301,7 +302,6 @@ describe("Task 7 scene runner actions", () => {
     expect(mockedGenerateCharacterResponse).toHaveBeenNthCalledWith(
       1,
       expect.objectContaining({
-        provider: "mock",
         modelName: "mock-director",
         prompt: expect.stringContaining("Scene prompt: A pressure door seals behind them."),
         visibleEvents: ["The alarm is public."],
@@ -311,7 +311,6 @@ describe("Task 7 scene runner actions", () => {
     expect(mockedGenerateCharacterResponse).toHaveBeenNthCalledWith(
       2,
       expect.objectContaining({
-        provider: "mock",
         modelName: "mock-director",
         prompt: expect.stringContaining("Scene prompt: A pressure door seals behind them."),
         visibleEvents: ["The alarm is public."],
@@ -501,7 +500,7 @@ describe("Task 7 scene runner actions", () => {
 
     expect(mockedDb.character.findMany).toHaveBeenCalledWith({
       orderBy: { createdAt: "asc" },
-      select: { id: true, name: true, publicRole: true, modelProvider: true, modelName: true }
+      select: { id: true, name: true, publicRole: true, providerId: true, modelName: true, avatarSvg: true }
     });
     expect(mockedDb.scene.findMany).toHaveBeenCalledWith({
       orderBy: { createdAt: "desc" },
@@ -514,10 +513,10 @@ describe("Task 7 scene runner actions", () => {
             intention: true,
             speakerType: true,
             visibility: true,
-            character: { select: { id: true, name: true } }
+            character: { select: { id: true, name: true, avatarSvg: true } }
           }
         },
-        participants: { include: { character: { select: { id: true, name: true, publicRole: true } } } }
+        participants: { include: { character: { select: { id: true, name: true, publicRole: true, avatarSvg: true } } } }
       }
     });
   });

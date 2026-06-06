@@ -53,6 +53,7 @@ export async function ensureSeedData() {
             privateSecret,
             hiddenGoal,
             speakingStyle,
+            providerId: null,
             avatarSvg: generatePixelAvatar(name, theme)
           }))
         },

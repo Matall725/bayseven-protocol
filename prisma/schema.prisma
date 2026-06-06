@@ -45,6 +45,7 @@ model Show {
   seasons    Season[]
   characters Character[]
   mapAreas   MapArea[]
+  providers  Provider[]
   createdAt  DateTime    @default(now())
   updatedAt  DateTime    @updatedAt
 }
@@ -91,7 +92,8 @@ model Character {
   privateSecret   String
   hiddenGoal      String
   speakingStyle   String
-  modelProvider   String             @default("mock")
+  providerId      String?
+  provider        Provider?          @relation(fields: [providerId], references: [id], onDelete: SetNull)
   modelName       String             @default("mock-director")
   temperature     Float              @default(0.8)
   avatarSvg       String             @default("")
@@ -199,3 +201,16 @@ model TimelineEvent {
   visibility  String
   createdAt   DateTime @default(now())
 }
+
+model Provider {
+  id        String      @id @default(cuid())
+  showId    String
+  show      Show        @relation(fields: [showId], references: [id], onDelete: Cascade)
+  name      String      @unique
+  baseUrl   String
+  apiKey    String      @default("")
+  characters Character[]
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+}
+

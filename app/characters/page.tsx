@@ -66,12 +66,12 @@ export default async function CharactersPage() {
                 <TextArea id={fieldId("speakingStyle")} name="speakingStyle" defaultValue={character.speakingStyle} />
               </div>
               <div className="space-y-1">
-                <label htmlFor={fieldId("modelProvider")} className="block text-sm font-medium text-slate-200">
-                  模型供应商
+                <label htmlFor={fieldId("providerId")} className="block text-sm font-medium text-slate-200">
+                  绑定的 API 供应商
                 </label>
-                <SelectInput id={fieldId("modelProvider")} name="modelProvider" defaultValue={character.modelProvider}>
-                  <option value="mock">模拟供应商（mock）</option>
-                  <option value="openai-compatible">OpenAI 兼容供应商</option>
+                <SelectInput id={fieldId("providerId")} name="providerId" defaultValue={character.providerId ?? "null"}>
+                  <option value="null">内置模拟驱动 (Mock)</option>
+                  {/* Providers will be mapped here */}
                 </SelectInput>
               </div>
               <div className="space-y-1">
