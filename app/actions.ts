@@ -168,6 +168,25 @@ export async function getActiveEpisode() {
       premise: true,
       season: { select: { show: { select: { name: true, premise: true } } } },
       resourceState: { select: { id: true, oxygen: true, energy: true, food: true, medical: true, notes: true } },
+      mapAreaStates: {
+        select: {
+          id: true,
+          status: true,
+          isUnlocked: true,
+          currentEvent: true,
+          mapArea: {
+            select: { name: true, icon: true, gridX: true, gridY: true }
+          }
+        }
+      },
+      characterStates: {
+        select: {
+          id: true,
+          mentalStability: true,
+          suspicionScore: true,
+          character: { select: { name: true, publicRole: true, avatarSvg: true } }
+        }
+      },
       scenes: { orderBy: { createdAt: "desc" }, take: 5, select: { id: true, title: true } },
       timelineEvents: { orderBy: { createdAt: "desc" }, take: 8, select: { id: true, title: true } }
     }

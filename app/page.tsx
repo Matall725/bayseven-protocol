@@ -1,6 +1,8 @@
 import { getActiveEpisode } from "@/app/actions";
 import { StatCard } from "@/components/StatCard";
 import { Panel } from "@/components/Panel";
+import { ShipMap } from "@/components/ShipMap";
+import { CrewRoster } from "@/components/CrewRoster";
 
 export default async function DashboardPage() {
   const episode = await getActiveEpisode();
@@ -21,16 +23,32 @@ export default async function DashboardPage() {
         <StatCard label="医疗" value={resources?.medical ?? 0} />
       </section>
 
-      <section className="grid grid-cols-2 gap-6">
-        <Panel title="当前集数">
-          <p className="mt-2 text-slate-300">{episode?.title}</p>
-          <p className="mt-2 text-sm text-slate-500">{episode?.premise}</p>
-        </Panel>
-        <Panel title="最近场景">
-          <div className="mt-3 space-y-2 text-slate-300">
-            {episode?.scenes.length ? episode.scenes.map((scene) => <div key={scene.id}>{scene.title}</div>) : <div>暂无场景。</div>}
-          </div>
-        </Panel>
+      <section className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className="flex flex-col gap-6">
+          <Panel title="飞船结构图">
+            <div className="mt-3">
+              <ShipMap areas={episode?.mapAreaStates || []} />
+            </div>
+          </Panel>
+          <Panel title="当前集数">
+            <p className="mt-2 text-slate-300">{episode?.title}</p>
+            <p className="mt-2 text-sm text-slate-500">{episode?.premise}</p>
+          </Panel>
+        </div>
+        
+        <div className="flex flex-col gap-6">
+          <Panel title="乘员监控">
+            <div className="mt-3">
+               <CrewRoster crewStates={episode?.characterStates || []} />
+            </div>
+          </Panel>
+          
+          <Panel title="最近场景">
+            <div className="mt-3 space-y-2 text-slate-300">
+              {episode?.scenes.length ? episode.scenes.map((scene) => <div key={scene.id}>{scene.title}</div>) : <div>暂无场景</div>}
+            </div>
+          </Panel>
+        </div>
       </section>
     </div>
   );
