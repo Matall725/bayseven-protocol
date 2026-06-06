@@ -92,6 +92,9 @@ model Character {
   privateSecret   String
   hiddenGoal      String
   speakingStyle   String
+  catchphrase     String             @default("")
+  vulnerability   String             @default("")
+  taboo           String             @default("")
   providerId      String?
   provider        Provider?          @relation(fields: [providerId], references: [id], onDelete: SetNull)
   modelName       String             @default("mock-director")

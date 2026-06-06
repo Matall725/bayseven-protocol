@@ -64,6 +64,9 @@ function validCharacterFormData() {
   formData.set("privateSecret", "Secret");
   formData.set("hiddenGoal", "Goal");
   formData.set("speakingStyle", "Direct");
+  formData.set("catchphrase", "Test Tic");
+  formData.set("vulnerability", "Test Weakness");
+  formData.set("taboo", "Test Triggers");
   formData.set("providerId", "provider-1");
   formData.set("modelName", "gpt-test");
 
@@ -162,6 +165,9 @@ describe("Task 6 actions", () => {
         privateSecret: "Secret",
         hiddenGoal: "Goal",
         speakingStyle: "Direct",
+        catchphrase: "Test Tic",
+        vulnerability: "Test Weakness",
+        taboo: "Test Triggers",
         providerId: "provider-1",
         modelName: "gpt-test"
       }
