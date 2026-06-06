@@ -1,0 +1,74 @@
+<h2>飞船地图设计方案</h2>
+<p class="subtitle">选择一个布局风格</p>
+
+<div class="options">
+  <div class="option" data-choice="grid" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content">
+      <h3>网格布局</h3>
+      <p>整齐的网格排列，清晰的区域边界，适合快速导航</p>
+    </div>
+  </div>
+  <div class="option" data-choice="hierarchical" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content">
+      <h3>层级布局</h3>
+      <p>按重要性分层，核心区域居中，辅助区域环绕</p>
+    </div>
+  </div>
+  <div class="option" data-choice="flow" onclick="toggleSelect(this)">
+    <div class="letter">C</div>
+    <div class="content">
+      <h3>流动布局</h3>
+      <p>按工作流程排列，连接线显示区域间关系</p>
+    </div>
+  </div>
+</div>
+
+<h3 style="margin-top: 40px;">预览：网格布局示例</h3>
+<div class="mockup">
+  <div class="mockup-header">第七舱室 - 飞船地图</div>
+  <div class="mockup-body">
+    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 16px;">
+      <div style="background: #1e3a5f; border: 2px solid #3b82f6; border-radius: 8px; padding: 12px; text-align: center; color: white;">
+        <div style="font-size: 24px;">🚀</div>
+        <div style="font-size: 12px; margin-top: 4px;">驾驶舱</div>
+      </div>
+      <div style="background: #1e3a5f; border: 2px solid #3b82f6; border-radius: 8px; padding: 12px; text-align: center; color: white;">
+        <div style="font-size: 24px;">⚙️</div>
+        <div style="font-size: 12px; margin-top: 4px;">引擎室</div>
+      </div>
+      <div style="background: #1e3a5f; border: 2px solid #3b82f6; border-radius: 8px; padding: 12px; text-align: center; color: white;">
+        <div style="font-size: 24px;">🏥</div>
+        <div style="font-size: 12px; margin-top: 4px;">医疗舱</div>
+      </div>
+      <div style="background: #1e3a5f; border: 2px solid #3b82f6; border-radius: 8px; padding: 12px; text-align: center; color: white;">
+        <div style="font-size: 24px;">🌿</div>
+        <div style="font-size: 12px; margin-top: 4px;">生态舱</div>
+      </div>
+      <div style="background: #1e3a5f; border: 2px solid #3b82f6; border-radius: 8px; padding: 12px; text-align: center; color: white;">
+        <div style="font-size: 24px;">🍽️</div>
+        <div style="font-size: 12px; margin-top: 4px;">生活区</div>
+      </div>
+      <div style="background: #1e3a5f; border: 2px solid #3b82f6; border-radius: 8px; padding: 12px; text-align: center; color: white;">
+        <div style="font-size: 24px;">🔧</div>
+        <div style="font-size: 12px; margin-top: 4px;">工程舱</div>
+      </div>
+      <div style="background: #1e3a5f; border: 2px solid #3b82f6; border-radius: 8px; padding: 12px; text-align: center; color: white;">
+        <div style="font-size: 24px;">📡</div>
+        <div style="font-size: 12px; margin-top: 4px;">通讯舱</div>
+      </div>
+      <div style="background: #4a1a1a; border: 2px solid #ef4444; border-radius: 8px; padding: 12px; text-align: center; color: white; animation: pulse 2s infinite;">
+        <div style="font-size: 24px;">❓</div>
+        <div style="font-size: 12px; margin-top: 4px;">第七舱室</div>
+        <div style="font-size: 10px; color: #fca5a5;">未探索</div>
+      </div>
+    </div>
+    <style>
+      @keyframes pulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.6; }
+      }
+    </style>
+  </div>
+</div>

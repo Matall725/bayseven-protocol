@@ -1,0 +1,170 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Show {
+  id         String      @id @default(cuid())
+  name       String
+  premise    String
+  tone       String
+  hostVoice  String
+  worldRules String
+  seasons    Season[]
+  characters Character[]
+  createdAt  DateTime    @default(now())
+  updatedAt  DateTime    @updatedAt
+}
+
+model Season {
+  id        String    @id @default(cuid())
+  showId    String
+  show      Show      @relation(fields: [showId], references: [id], onDelete: Cascade)
+  title     String
+  summary   String
+  status    String    @default("draft")
+  episodes  Episode[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+model Episode {
+  id            String          @id @default(cuid())
+  seasonId      String
+  season        Season         @relation(fields: [seasonId], references: [id], onDelete: Cascade)
+  number        Int
+  title         String
+  premise       String
+  recap         String          @default("")
+  status        String          @default("draft")
+  characterStates CharacterState[]
+  scenes        Scene[]
+  relationships Relationship[]
+  resourceState ResourceState?
+  timelineEvents TimelineEvent[]
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+}
+
+model Character {
+  id              String             @id @default(cuid())
+  showId          String
+  show            Show               @relation(fields: [showId], references: [id], onDelete: Cascade)
+  name            String
+  publicRole      String
+  personalityHook String
+  publicBio       String
+  privateSecret   String
+  hiddenGoal      String
+  speakingStyle   String
+  modelProvider   String             @default("mock")
+  modelName       String             @default("mock-director")
+  temperature     Float              @default(0.8)
+  status          String             @default("active")
+  states          CharacterState[]
+  sceneLinks      SceneParticipant[]
+  messages        Message[]
+  createdAt       DateTime           @default(now())
+  updatedAt       DateTime           @updatedAt
+}
+
+model CharacterState {
+  id                   String    @id @default(cuid())
+  characterId          String
+  character            Character @relation(fields: [characterId], references: [id], onDelete: Cascade)
+  episodeId            String
+  episode              Episode   @relation(fields: [episodeId], references: [id], onDelete: Cascade)
+  mentalStability      Int       @default(80)
+  suspicionScore       Int       @default(20)
+  currentMood          String    @default("controlled")
+  publicMemorySummary  String    @default("")
+  privateMemorySummary String    @default("")
+  producerNotes        String    @default("")
+  updatedAt            DateTime  @updatedAt
+
+  @@unique([characterId, episodeId])
+}
+
+model Scene {
+  id           String             @id @default(cuid())
+  episodeId    String
+  episode      Episode            @relation(fields: [episodeId], references: [id], onDelete: Cascade)
+  type         String
+  title        String
+  objective    String
+  prompt       String
+  summary      String             @default("")
+  status       String             @default("draft")
+  participants SceneParticipant[]
+  messages     Message[]
+  timelineEvents TimelineEvent[]
+  createdAt    DateTime           @default(now())
+  updatedAt    DateTime           @updatedAt
+}
+
+model SceneParticipant {
+  id          String    @id @default(cuid())
+  sceneId     String
+  scene       Scene     @relation(fields: [sceneId], references: [id], onDelete: Cascade)
+  characterId String
+  character   Character @relation(fields: [characterId], references: [id], onDelete: Cascade)
+  roleInScene String    @default("participant")
+
+  @@unique([sceneId, characterId])
+}
+
+model Message {
+  id          String    @id @default(cuid())
+  sceneId     String
+  scene       Scene     @relation(fields: [sceneId], references: [id], onDelete: Cascade)
+  characterId String?
+  character   Character? @relation(fields: [characterId], references: [id], onDelete: SetNull)
+  speakerType String
+  content     String
+  intention   String    @default("")
+  visibility  String
+  createdAt   DateTime  @default(now())
+}
+
+model Relationship {
+  id              String  @id @default(cuid())
+  episodeId       String
+  episode         Episode @relation(fields: [episodeId], references: [id], onDelete: Cascade)
+  fromCharacterId String
+  toCharacterId   String
+  trust           Int     @default(50)
+  suspicion       Int     @default(20)
+  affinity        Int     @default(50)
+  notes           String  @default("")
+  updatedAt       DateTime @updatedAt
+
+  @@unique([episodeId, fromCharacterId, toCharacterId])
+}
+
+model ResourceState {
+  id        String   @id @default(cuid())
+  episodeId String   @unique
+  episode   Episode  @relation(fields: [episodeId], references: [id], onDelete: Cascade)
+  oxygen    Int      @default(100)
+  energy    Int      @default(100)
+  food      Int      @default(100)
+  medical   Int      @default(100)
+  notes     String   @default("")
+  updatedAt DateTime @updatedAt
+}
+
+model TimelineEvent {
+  id          String   @id @default(cuid())
+  episodeId   String
+  episode     Episode  @relation(fields: [episodeId], references: [id], onDelete: Cascade)
+  sceneId     String?
+  scene       Scene?   @relation(fields: [sceneId], references: [id], onDelete: SetNull)
+  title       String
+  description String
+  visibility  String
+  createdAt   DateTime @default(now())
+}
